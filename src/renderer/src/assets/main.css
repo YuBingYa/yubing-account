@@ -1,0 +1,30 @@
+/* 全局主题色：薄荷绿 */
+:root {
+  --el-color-primary: #26c6a0;
+  --el-color-primary-light-3: #5cd6ba;
+  --el-color-primary-light-5: #8fe3d1;
+  --el-color-primary-light-7: #bdefe3;
+  --el-color-primary-light-8: #d2f4ec;
+  --el-color-primary-light-9: #eafaf6;
+  --el-color-primary-dark-2: #1ba382;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  color: #2f3542;
+  -webkit-font-smoothing: antialiased;
+}

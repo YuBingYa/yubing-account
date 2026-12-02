@@ -1,0 +1,25 @@
+# 打包安装包配置（生成 Windows 的 .exe 和 Mac 的 .dmg）
+appId: com.yubing.jizhang
+productName: 鱼饼记账
+
+directories:
+  output: dist
+
+files:
+  - out/**
+
+win:
+  target:
+    - nsis
+  executableName: YubingJizhang
+  signAndEditExecutable: false
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: 鱼饼记账
+
+mac:
+  target:
+    - dmg
+  category: public.app-category.finance
