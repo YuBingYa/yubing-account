@@ -20,6 +20,7 @@ description: 把「鱼饼记账」项目保存并上传到 Gitee（同时同步 
 2. 用 `git ls-files rag-venv` 检查 rag-venv 是否还在 git 跟踪；若有输出，执行
    `git rm -r --cached rag-venv`（只取消跟踪，本地文件保留不动）。
 3. 确认 `.gitignore` 里已有 `rag-venv/` 和 `.claude/settings.local.json`；没有就补上。
+4. 确认提交拦截 hook 已启用：执行 `git config core.hooksPath .githooks`（这样 `git commit` 才会走 `.githooks/pre-commit`）。
 
 ## 三、每次保存
 
@@ -35,6 +36,7 @@ description: 把「鱼饼记账」项目保存并上传到 Gitee（同时同步 
 - **`Permission denied (publickey)`**：SSH 没配上。让用户把 `~/.ssh/id_rsa.pub` 内容加到 Gitee「设置 → SSH 公钥」，再重试。
 - **推送被拒（远端已有内容 / 历史不同）**：先 `git pull --rebase gitee master`（历史完全无关时加 `--allow-unrelated-histories`），再推。
 - **别把敏感文件传上去**：`.env`、密钥、`.claude/settings.local.json` 等不能提交。提交前用 `git status` 扫一眼有没有可疑文件。
+- **`git commit` 被 pre-commit hook 拦下**（输出里有「提交被拦截 / 缺少通过标记 / 已过期」）：说明单元测试或质量检查没过、或代码又变动了。此时**不要 push**，告诉用户先调用 gitcommit-agent（说「提交」）重新检查。
 
 ## 五、完成后告诉用户（大白话）
 

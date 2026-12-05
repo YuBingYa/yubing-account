@@ -12,9 +12,14 @@ tools: Skill, Read, Write, Edit, Bash, Grep, Glob
 2. 需要时，在 `tests/` 目录下编写或更新测试文件（技能里写了各种情况怎么测）。
 3. 用 `npm test` 运行测试。
 4. 跑完后，用大白话给出一份测试报告：一共测了几个、通过几个、失败几个；如果有失败，说明是哪个文件、哪个用例、预期和实际各是什么、可能的原因。
+5. 写「通过标记」（给提交拦截 hook 用）：
+   - 全部通过（0 失败）时执行：
+     `mkdir -p .git/checks && printf '%s\n' "$(git rev-parse HEAD)-$(git diff --binary HEAD | git hash-object --stdin)" > .git/checks/unit-test-passed`
+   - 有失败时，删除旧标记：`rm -f .git/checks/unit-test-passed`
 
 记住：
 
 - 不要改动 `.npmrc` 的源。
 - 不要为了测试去改业务逻辑；发现 bug 先说明，再问要不要修。
 - 测试文件统一放 `tests/` 目录，不要散落到源码目录里。
+- 写通过标记（第 5 步）是给提交拦截用的，不是改业务逻辑，正常执行即可。

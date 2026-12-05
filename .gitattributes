@@ -1,0 +1,2 @@
+# 让 git hook 脚本始终用 LF 换行，避免 Windows 上 CRLF 导致脚本无法执行
+.githooks/* text eol=lf

@@ -32,9 +32,17 @@ tools: Skill, Read, Grep, Glob, Bash
 
 最后给个总览：三个维度各自情况 + 整体质量结论。
 
+## 通过标记（给提交拦截 hook 用）
+
+- 检查结果里**没有 🔴 高危问题**时，写通过标记：
+  `mkdir -p .git/checks && printf '%s\n' "$(git rev-parse HEAD)-$(git diff --binary HEAD | git hash-object --stdin)" > .git/checks/quality-passed`
+- 有 🔴 高危问题时，删除旧标记：`rm -f .git/checks/quality-passed`
+- 🟡 建议改的不算失败，不影响标记。
+
 ## 记住
 
 - **只检查、只出报告，不改动任何代码**。用户明确要修某条时，再动手改。
+- 写通过标记（见上）是给提交拦截用的，不算改代码，正常执行即可。
 - 不要改动 `.npmrc` 的源。
 - 不要为了检查去改业务逻辑；发现 bug 先说明，再问要不要修。
 - 不要把普通配置（npm 源、依赖版本、emoji 字符串等）误报成敏感信息或坏注释。
