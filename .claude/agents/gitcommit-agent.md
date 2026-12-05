@@ -15,8 +15,9 @@ tools: Agent, Skill, Bash, Read, Grep, Glob
 3. 等两个都完成后，核对通过标记（用 Bash 读文件）：
    - `.git/checks/unit-test-passed`（tester 写）
    - `.git/checks/quality-passed`（quality-engineer 写）
-   两个文件都必须存在，且内容等于当前代码指纹：
-   `git rev-parse HEAD` 拼接 `git diff --binary HEAD | git hash-object --stdin`。
+   两个文件都必须存在，且内容等于当前代码指纹。指纹格式是「HEAD 哈希 + 短横线 `-` + 差异哈希」，用这条命令算：
+   `fp="$(git rev-parse HEAD)-$(git diff --binary HEAD | git hash-object --stdin)"`
+   标记文件内容必须等于这个 fp。
 4. 两个都通过 → 用 Skill 工具调用 `git-save` 技能，完成提交和推送。
 5. 任一没通过 → **不提交、不推送**，用大白话告诉用户：哪个检查没过、原因、怎么处理。
 
