@@ -34,12 +34,14 @@ const monthSummary = computed(() => {
   return { expense, income, balance: income - expense }
 })
 
+// 根据账单的一级分类名，找回对应的图标（找不到用默认图标）
 function iconOf(r) {
   const cats = store.state.categories[r.type] || []
   const c = cats.find((x) => x.name === r.category1)
   return c?.icon || '🏷️'
 }
 
+// 把金额格式化成保留两位小数的字符串
 function fmt(n) {
   return n.toFixed(2)
 }

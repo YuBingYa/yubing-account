@@ -5,6 +5,7 @@ import { useStore } from '../store'
 
 const store = useStore()
 
+// 今天的日期字符串，格式 "2025-12-05"（作为记账默认日期）
 function todayStr() {
   const d = new Date()
   const y = d.getFullYear()
@@ -28,6 +29,7 @@ const level1 = computed(() => store.state.categories[form.type] || [])
 // 当前选中的一级分类对象
 const selectedCat = computed(() => level1.value.find((c) => c.name === form.category1))
 
+// 选中一级分类后，清空已选的小类（因为小类跟着大类走）
 function pickLevel1(cat) {
   form.category1 = cat.name
   form.category2 = ''
@@ -47,6 +49,7 @@ function save() {
   const record = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     type: form.type,
+    // 金额保留两位小数（避免出现 12.3000000001 这种误差）
     amount: Math.round(amount * 100) / 100,
     category1: form.category1,
     category2: form.category2,

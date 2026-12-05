@@ -1,3 +1,4 @@
+// 页面路由：左侧菜单的每个入口对应一个页面组件
 import { createRouter, createWebHashHistory } from 'vue-router'
 import Home from '../views/Home.vue'
 import Records from '../views/Records.vue'

@@ -5,20 +5,24 @@ import BaseChart from '../components/BaseChart.vue'
 
 const store = useStore()
 
+// 饼图配色：一组颜色按顺序循环使用
 const PALETTE = [
   '#26c6a0', '#5cd6ba', '#ffb74d', '#f06292', '#4db6ac',
   '#7986cb', '#ff8a65', '#4fc3f7', '#ba68c8', '#aed581', '#ffd54f', '#e57373'
 ]
 
+// 把数字补成两位数，例如 3 → "03"（用于拼月份）
 function pad(n) {
   return String(n).padStart(2, '0')
 }
 
+// 返回当前月份，格式 "2025-12"
 function currentMonth() {
   const d = new Date()
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`
 }
 
+// 返回当前年份，格式 "2025"
 function currentYear() {
   return String(new Date().getFullYear())
 }
@@ -34,6 +38,7 @@ const periodRecords = computed(() => {
   return store.state.records.filter((r) => r.date.startsWith(prefix))
 })
 
+// 汇总选中时间段内的支出、收入，并算出结余（收入 - 支出）
 const summary = computed(() => {
   let expense = 0
   let income = 0
@@ -44,12 +49,14 @@ const summary = computed(() => {
   return { expense, income, balance: income - expense }
 })
 
+// 显示用的时间段文字，如 "2025-12 月" 或 "2025 年"
 const periodLabel = computed(() => {
   return mode.value === 'month' ? `${month.value} 月` : `${year.value} 年`
 })
 
 // 分类占比饼图
 const pieOption = computed(() => {
+  // 按一级分类把金额累加到一起
   const map = new Map()
   for (const r of periodRecords.value) {
     if (r.type !== pieType.value) continue
@@ -77,7 +84,7 @@ const pieOption = computed(() => {
   }
 })
 
-// 近 12 个月 / 近 5 年
+// 生成"最近的 n 个月"列表，例如 endMonth="2025-12"、n=3 → ["2025-10","2025-11","2025-12"]
 function lastNMonths(endMonth, n) {
   const [y, m] = endMonth.split('-').map(Number)
   const res = []
@@ -88,6 +95,7 @@ function lastNMonths(endMonth, n) {
   return res
 }
 
+// 生成"最近的 n 个年份"列表，例如 endYear="2025"、n=2 → ["2024","2025"]
 function lastNYears(endYear, n) {
   const y = Number(endYear)
   const res = []
@@ -95,6 +103,7 @@ function lastNYears(endYear, n) {
   return res
 }
 
+// 统计某段时间（如 "2025-12" 或 "2025"）里某类（支出/收入）的总金额，保留两位小数
 function sumByPrefix(prefix, type) {
   let s = 0
   for (const r of store.state.records) {
@@ -103,6 +112,7 @@ function sumByPrefix(prefix, type) {
   return Math.round(s * 100) / 100
 }
 
+// 收支趋势图：按月看近 12 个月，按年看近 5 年
 const trendOption = computed(() => {
   if (mode.value === 'month') {
     const months = lastNMonths(month.value, 12)
@@ -115,6 +125,7 @@ const trendOption = computed(() => {
   }
 })
 
+// 把每个时间段的支出、收入分别算出来，拼成柱状图需要的配置
 function buildTrend(labels, prefixes) {
   const expense = prefixes.map((p) => sumByPrefix(p, 'expense'))
   const income = prefixes.map((p) => sumByPrefix(p, 'income'))
@@ -152,6 +163,7 @@ function buildTrend(labels, prefixes) {
   }
 }
 
+// 把金额格式化成保留两位小数的字符串
 function fmt(n) {
   return n.toFixed(2)
 }

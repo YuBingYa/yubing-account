@@ -15,6 +15,7 @@ async function openDataFolder() {
   if (!ok) ElMessage.error('打开文件夹失败')
 }
 
+// 把账本数据拼成 CSV 文本：每格用双引号包起来，格子里的双引号要写成两个，否则内容会错位
 function buildCsv() {
   const rows = [['类型', '金额', '一级分类', '二级分类', '日期', '备注']]
   for (const r of store.state.records) {

@@ -3,6 +3,7 @@ import { join } from 'path'
 import { promises as fs } from 'fs'
 import { loadData, saveData, getDataFilePath, getDataDir } from './data'
 
+// 今天的日期字符串，格式 "20251205"（用于导出文件名）
 function todayStr() {
   const d = new Date()
   const y = d.getFullYear()
@@ -11,6 +12,7 @@ function todayStr() {
   return `${y}${m}${day}`
 }
 
+// 创建主窗口：设置大小、标题，并加载界面
 function createWindow() {
   const mainWindow = new BrowserWindow({
     width: 1080,
@@ -24,7 +26,8 @@ function createWindow() {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      // 开启渲染进程沙箱，多一层隔离保护（preload 只用 contextBridge/ipcRenderer，不受影响）
+      sandbox: true
     }
   })
 
@@ -33,9 +36,11 @@ function createWindow() {
     mainWindow.show()
   })
 
-  // 外部链接一律用系统默认浏览器打开，不在应用内打开
+  // 外部链接一律用系统默认浏览器打开，不在应用内打开；只放行 http/https，避免打开 file:// 等危险协议
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url)
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      shell.openExternal(url)
+    }
     return { action: 'deny' }
   })
 

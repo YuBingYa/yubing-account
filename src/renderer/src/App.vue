@@ -6,8 +6,10 @@ import { useStore } from './store'
 const route = useRoute()
 const store = useStore()
 
+// 当前菜单高亮哪个，跟着路由走
 const activeMenu = computed(() => route.path)
 
+// 应用一打开，就把本地账本数据读进内存
 onMounted(() => {
   store.loadData()
 })

@@ -2,6 +2,7 @@
 import { ref, reactive, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useStore } from '../store'
+import IconPicker from '../components/IconPicker.vue'
 
 const store = useStore()
 
@@ -18,6 +19,7 @@ const subDialog = reactive({ visible: false, mode: 'add', name: '', icon: '' })
 const editingCat = ref('')
 const editingSubName = ref('')
 
+// 打开"添加大类"弹窗，并清空表单
 function openAddCat() {
   catDialog.mode = 'add'
   catDialog.name = ''
@@ -25,6 +27,7 @@ function openAddCat() {
   catDialog.visible = true
 }
 
+// 打开"编辑大类"弹窗，并把该大类当前的名字/图标填进表单
 function openEditCat(cat) {
   catDialog.mode = 'edit'
   editingCatName.value = cat.name
@@ -33,6 +36,7 @@ function openEditCat(cat) {
   catDialog.visible = true
 }
 
+// 保存大类：新增或修改，然后写回本地
 async function saveCat() {
   if (!catDialog.name.trim()) {
     ElMessage.warning('请输入分类名称')
@@ -50,6 +54,7 @@ async function saveCat() {
   catDialog.visible = false
 }
 
+// 删除一个大类（先弹窗确认，其下小类会一并删除）
 async function deleteCat(cat) {
   try {
     await ElMessageBox.confirm(
@@ -64,6 +69,7 @@ async function deleteCat(cat) {
   ElMessage.success('已删除')
 }
 
+// 打开"添加小类"弹窗，并记下它属于哪个大类
 function openAddSub(cat) {
   subDialog.mode = 'add'
   editingCat.value = cat.name
@@ -72,6 +78,7 @@ function openAddSub(cat) {
   subDialog.visible = true
 }
 
+// 打开"编辑小类"弹窗，并把该小类当前的名字/图标填进表单
 function openEditSub(cat, sub) {
   subDialog.mode = 'edit'
   editingCat.value = cat.name
@@ -81,6 +88,7 @@ function openEditSub(cat, sub) {
   subDialog.visible = true
 }
 
+// 保存小类：新增或修改，然后写回本地
 async function saveSub() {
   if (!subDialog.name.trim()) {
     ElMessage.warning('请输入小类名称')
@@ -98,6 +106,7 @@ async function saveSub() {
   subDialog.visible = false
 }
 
+// 删除一个小类（先弹窗确认）
 async function deleteSub(cat, sub) {
   try {
     await ElMessageBox.confirm(`确定删除小类「${sub.name}」吗？`, '提示', {
@@ -152,14 +161,14 @@ async function deleteSub(cat, sub) {
     <el-dialog
       v-model="catDialog.visible"
       :title="catDialog.mode === 'add' ? '添加大类' : '编辑大类'"
-      width="360px"
+      width="460px"
     >
       <el-form label-position="top">
         <el-form-item label="名称">
           <el-input v-model="catDialog.name" placeholder="例如：宠物" />
         </el-form-item>
-        <el-form-item label="图标（emoji，可留空）">
-          <el-input v-model="catDialog.icon" placeholder="例如 🐱" maxlength="4" />
+        <el-form-item label="图标">
+          <IconPicker v-model="catDialog.icon" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -172,14 +181,14 @@ async function deleteSub(cat, sub) {
     <el-dialog
       v-model="subDialog.visible"
       :title="subDialog.mode === 'add' ? '添加小类' : '编辑小类'"
-      width="360px"
+      width="460px"
     >
       <el-form label-position="top">
         <el-form-item label="名称">
           <el-input v-model="subDialog.name" placeholder="例如：猫粮" />
         </el-form-item>
-        <el-form-item label="图标（emoji，可留空）">
-          <el-input v-model="subDialog.icon" placeholder="例如 🐟" maxlength="4" />
+        <el-form-item label="图标">
+          <IconPicker v-model="subDialog.icon" />
         </el-form-item>
       </el-form>
       <template #footer>
